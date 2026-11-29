@@ -4,13 +4,13 @@
       "settings": {
         "options": {
           "nixos": {
-            "expr": "(builtins.getFlake (builtins.toString ./.)).lsp.nixos",
+            "expr": "(builtins.getFlake \"git+file://${builtins.toString ./.}\").lsp.nixos",
           },
           "home-manager": {
-            "expr": "(builtins.getFlake (builtins.toString ./.)).lsp.home-manager",
+            "expr": "(builtins.getFlake \"git+file://${builtins.toString ./.}\").lsp.home-manager",
           },
           "flake-parts": {
-            "expr": "(builtins.getFlake (builtins.toString ./.)).debug.options",
+            "expr": "(builtins.getFlake \"git+file://${builtins.toString ./.}\").debug.options",
           },
         },
       },

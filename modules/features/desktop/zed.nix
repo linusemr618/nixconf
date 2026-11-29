@@ -36,7 +36,6 @@
           };
           language_servers = ["nixd" "!nil"];
         };
-        lsp.nil.settings.nix.flake.autoArchive = true;
         outline_panel.dock = "left";
         project_panel.dock = "left";
         telemetry = {

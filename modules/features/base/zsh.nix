@@ -2,58 +2,30 @@
   flake.modules.nixos.base = {pkgs, ...}: {
     users.defaultUserShell = pkgs.zsh;
     programs = {
-      zsh.enable = true;
-    };
-  };
-
-  flake.modules.homeManager.base = {osConfig, ...}: {
-    programs = {
-      fzf.enable = true;
+      #atuin.enable = true;
+      direnv.enable = true;
       starship.enable = true;
+      television.enable = true;
       zoxide.enable = true;
       zsh = {
         enable = true;
-        autocd = true;
-        autosuggestion.enable = true;
-        enableVteIntegration = true;
-        historySubstringSearch = {
-          enable = true;
-          searchDownKey = "$terminfo[kcud1]";
-          searchUpKey = "$terminfo[kcuu1]";
-        };
+        enableBashCompletion = true;
         syntaxHighlighting.enable = true;
-        #zsh-abbr.enable = true;
-        #zprof.enable = true;
-
-        history = {
-          append = true;
-          expireDuplicatesFirst = true;
-          extended = true;
-          findNoDups = true;
-          ignoreAllDups = true;
-          saveNoDups = true;
-        };
-
-        oh-my-zsh = {
+        vteIntegration = true;
+        autosuggestions.enable = true;
+        setOptions = ["HIST_FCNTL_LOCK" "HIST_FIND_NO_DUPS" "HIST_IGNORE_ALL_DUPS" "HIST_REDUCE_BLANKS" "HIST_SAVE_NO_DUPS"];
+        ohMyZsh = {
           enable = true;
-          #theme = "agnoster";
-          plugins = [
-            "colored-man-pages"
-            "extract"
-            "git"
-            "sudo"
-          ];
+          plugins = ["colored-man-pages" "extract" "git" "history-substring-search" "sudo"];
         };
 
         shellAliases = {
-          gu = "git pull && git add . && git commit -m \"update $(date -u --iso-8601=seconds)\" && git push";
-          nu = "nix flake update --flake ${osConfig.programs.nh.flake}";
-          nos = "git -C ${osConfig.programs.nh.flake} add -N . && nh os switch";
-          nc = "nh clean all";
-          update = "nu && nos";
+          gu = "git add -A && git commit -m \"update $(date -u --iso-8601=seconds)\" && git pull --rebase && git push";
+          nos = "git -C \"$NH_FLAKE\" add -N . && nh os switch";
+          update = "nix flake update --flake \"$NH_FLAKE\" && nos";
         };
 
-        initContent = ''
+        interactiveShellInit = ''
           run() { NIXPKGS_ALLOW_UNFREE=1 nix run --impure "nixpkgs#$1" -- "''${@:2}"; }
           run-pr() { NIXPKGS_ALLOW_UNFREE=1 nix run --impure "github:NixOS/nixpkgs/pull/$1/head#$2" -- "''${@:3}"; }
           shell() { NIXPKGS_ALLOW_UNFREE=1 nix shell --impure "nixpkgs#"''${^@}; }
