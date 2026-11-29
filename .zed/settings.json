@@ -3,14 +3,14 @@
     "nixd": {
       "settings": {
         "options": {
-          // "flake-parts-debug": {
-          //   "expr": "(builtins.getFlake (builtins.toString ./.)).debug.options",
-          // },
-          // "flake-parts-system": {
-          //   "expr": "(builtins.getFlake (builtins.toString ./.)).currentSystem.options",
-          // },
+          "nixos": {
+            "expr": "(builtins.getFlake (builtins.toString ./.)).lsp.nixos",
+          },
           "home-manager": {
-            "expr": "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.laptop.options.home-manager.users.type.getSubOptions []",
+            "expr": "(builtins.getFlake (builtins.toString ./.)).lsp.home-manager",
+          },
+          "flake-parts": {
+            "expr": "(builtins.getFlake (builtins.toString ./.)).debug.options",
           },
         },
       },

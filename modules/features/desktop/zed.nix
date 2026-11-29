@@ -6,7 +6,11 @@
     ];
   };
 
-  flake.modules.homeManager.desktop = {...}: {
+  flake.modules.homeManager.desktop = {
+    lib,
+    pkgs,
+    ...
+  }: {
     programs.zed-editor = {
       enable = true;
       extensions = ["nix"];
@@ -25,10 +29,14 @@
         format_on_save = "off";
         git_panel.dock = "left";
         hour_format = "hour24";
-        languages.Nix.formatter.external = {
-          command = "alejandra";
-          arguments = ["--quiet" "--"];
+        languages.Nix = {
+          formatter.external = {
+            command = lib.getExe pkgs.alejandra;
+            arguments = ["--quiet" "--"];
+          };
+          language_servers = ["nixd" "!nil"];
         };
+        lsp.nil.settings.nix.flake.autoArchive = true;
         outline_panel.dock = "left";
         project_panel.dock = "left";
         telemetry = {
