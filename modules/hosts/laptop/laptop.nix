@@ -1,33 +1,32 @@
-{inputs, ...}: {
-  hosts.laptop = [
-    "base"
-    "baseSecrets"
-
-    "desktop"
-    "desktopGnome"
-    "desktopGnomeSecrets"
-
-    "element"
-    "extrapkgs"
-    "dev"
-    "networks"
-    #"ollama"
-    "proton-vpn"
-    "tailscale"
-    "virtualisation"
-  ];
-
-  flake.modules.nixos.hostsLaptop = {
-    lib,
-    modulesPath,
-    ...
-  }: {
+{
+  config,
+  inputs,
+  ...
+}: let
+  inherit (config.flake.modules) nixos;
+in {
+  flake.nixosConfigurations.laptop = inputs.nixpkgs.lib.nixosSystem {modules = [nixos.hostLaptop];};
+  flake.modules.nixos.hostLaptop = {modulesPath, ...}: {
     imports = [
       (modulesPath + "/installer/scan/not-detected.nix")
       inputs.nixos-hardware.nixosModules.common-pc-laptop
       inputs.nixos-hardware.nixosModules.common-pc-ssd
       inputs.nixos-hardware.nixosModules.common-cpu-intel
+
+      nixos.linus
+      nixos.base
+      nixos.baseTailscale
+      nixos.desktop
+      nixos.desktopGnome
+      nixos.desktopDev
+      nixos.desktopElement
+      nixos.desktopExtrapkgs
+      nixos.desktopNetworks
+      nixos.desktopOllama
+      nixos.desktopProtonvpn
+      nixos.desktopVirtualisation
     ];
+    networking.hostName = "laptop";
     boot = {
       binfmt.emulatedSystems = ["aarch64-linux"];
       initrd.availableKernelModules = ["xhci_pci" "nvme"];
@@ -40,7 +39,7 @@
         efi.canTouchEfiVariables = true;
       };
     };
-    nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+    nixpkgs.hostPlatform = "x86_64-linux";
     system.stateVersion = "26.05";
   };
 }

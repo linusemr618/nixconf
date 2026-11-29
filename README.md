@@ -68,5 +68,6 @@ nix build .#iso
 - [x] Librewolf/Zen
 - [x] disko
 - [x] fix vpns
-- [ ] backup solution (restic or proton rclone)
 - [x] impermanence (btrfs root rollback + preservation)
+- [ ] backup solution (restic or proton rclone)
+- [ ] convert zsh to nixos module

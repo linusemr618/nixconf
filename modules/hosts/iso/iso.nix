@@ -1,17 +1,25 @@
-{self, ...}: {
-  hosts.iso = [
-    "base"
-
-    "desktop"
-    "desktopGnome"
-  ];
-
-  flake.modules.nixos.hostsIso = {
+{
+  config,
+  inputs,
+  ...
+}: let
+  inherit (config.flake.modules) nixos;
+  inherit (config.flake) nixosConfigurations;
+in {
+  flake.nixosConfigurations.iso = inputs.nixpkgs.lib.nixosSystem {modules = [nixos.hostIso];};
+  flake.modules.nixos.hostIso = {
     lib,
     modulesPath,
     ...
   }: {
-    imports = [(modulesPath + "/installer/cd-dvd/installation-cd-graphical-base.nix")];
+    networking.hostName = "iso";
+    imports = [
+      (modulesPath + "/installer/cd-dvd/installation-cd-graphical-base.nix")
+
+      nixos.base
+      nixos.desktop
+      nixos.desktopGnome
+    ];
     boot.supportedFilesystems.zfs = lib.mkForce false;
     isoImage.squashfsCompression = "zstd -Xcompression-level 6";
     nixpkgs.hostPlatform = "x86_64-linux";
@@ -19,6 +27,6 @@
   };
 
   perSystem = {...}: {
-    packages.iso = self.nixosConfigurations.iso.config.system.build.isoImage;
+    packages.iso = nixosConfigurations.iso.config.system.build.isoImage;
   };
 }

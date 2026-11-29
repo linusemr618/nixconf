@@ -4,7 +4,7 @@
 # into place by `preservation`. `/home` and `/nix` are separate subvolumes and
 # are not affected.
 {inputs, ...}: {
-  flake.modules.nixos.hostsLaptop = {
+  flake.modules.nixos.hostLaptop = {
     lib,
     pkgs,
     ...
