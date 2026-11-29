@@ -4,6 +4,7 @@
   ...
 }: let
   inherit (config.flake.modules) nixos;
+  inherit (config.flake.modules) homeManager;
 in {
   flake.nixosConfigurations.laptop = inputs.nixpkgs.lib.nixosSystem {modules = [nixos.hostLaptop];};
   flake.modules.nixos.hostLaptop = {modulesPath, ...}: {
@@ -26,6 +27,7 @@ in {
       nixos.desktopProtonvpn
       nixos.desktopVirtualisation
     ];
+    home-manager.sharedModules = [homeManager.hostLaptop];
     networking.hostName = "laptop";
     boot = {
       binfmt.emulatedSystems = ["aarch64-linux"];
