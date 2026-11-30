@@ -19,6 +19,7 @@ in {
       nixos.baseTailscale
       nixos.desktop
       nixos.desktopGnome
+      #nixos.desktopHyprland
       nixos.desktopDev
       nixos.desktopElement
       nixos.desktopExtrapkgs

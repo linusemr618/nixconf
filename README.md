@@ -54,4 +54,5 @@ nix build .#iso
 - [x] fix vpns
 - [x] impermanence (btrfs root rollback + preservation)
 - [x] convert zsh to nixos module
+- [x] hyprland (lua config, uwsm) + noctalia v5
 - [ ] backup solution (restic or proton rclone)
