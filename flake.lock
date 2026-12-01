@@ -134,35 +134,25 @@
     "nixpkgs-pr-claude-desktop": {
       "flake": false,
       "locked": {
-        "lastModified": 1793914463,
-        "narHash": "sha256-Xoh3iyoS6WzhcpUreYdM2dWFjzds5pnkAtqVMgi1Tu4=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "91ae3c7a1f3b78da2cdf06d780e324c9353108fc",
-        "type": "github"
+        "narHash": "sha256-WT4cr0jMpWh36vIqdAAb1r6agfJjP8fhz+lmT5NV6NM=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/537215/head/pkgs/by-name/cl/claude-desktop/package.nix"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "pull/537215/head",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/537215/head/pkgs/by-name/cl/claude-desktop/package.nix"
       }
     },
     "nixpkgs-pr-proton-vpn": {
       "flake": false,
       "locked": {
-        "lastModified": 1795637416,
-        "narHash": "sha256-9jfv0GDsEPQEvKOwD8jUXdUbWY3UOFrNX+1hhtxY2+Q=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "dd5ece10c67486d5b4470fd1f00e91750babe6ca",
-        "type": "github"
+        "narHash": "sha256-A2kfCE0T/dKSpValMUcBlL5nx9CfSWfKrl34UbX0Sew=",
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/589141/head/nixos/modules/programs/proton-vpn.nix"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "pull/589141/head",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "file",
+        "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/589141/head/nixos/modules/programs/proton-vpn.nix"
       }
     },
     "root": {

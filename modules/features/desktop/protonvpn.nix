@@ -1,6 +1,6 @@
 {inputs, ...}: {
   flake.modules.nixos.desktopProtonvpn = {...}: {
-    imports = ["${inputs.nixpkgs-pr-proton-vpn}/nixos/modules/programs/proton-vpn.nix"];
+    imports = [inputs.nixpkgs-pr-proton-vpn.outPath];
     programs.proton-vpn.gui.enable = true;
   };
 }

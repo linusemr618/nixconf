@@ -21,7 +21,7 @@ in {
   flake.modules.homeManager.desktopExtrapkgs = {pkgs, ...}: {
     home.packages = with pkgs; [
       claude-code
-      (pkgs.callPackage "${inputs.nixpkgs-pr-claude-desktop}/pkgs/by-name/cl/claude-desktop/package.nix" {})
+      (pkgs.callPackage inputs.nixpkgs-pr-claude-desktop.outPath {})
       deckcraft
       ffmpeg-full
       #fractal

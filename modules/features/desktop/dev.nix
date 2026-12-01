@@ -11,6 +11,7 @@ in {
     home.packages = with pkgs; [
       alejandra
       android-tools
+      cargo
       gcc
       gh
       hping

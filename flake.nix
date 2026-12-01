@@ -2,11 +2,11 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    nixpkgs-pr-claude-desktop.url = "github:NixOS/nixpkgs?ref=pull/537215/head";
+    nixpkgs-pr-claude-desktop.url = "file+https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/537215/head/pkgs/by-name/cl/claude-desktop/package.nix";
     nixpkgs-pr-claude-desktop.flake = false;
-    # nixpkgs-pr-proton-drive-cli.url = "github:NixOS/nixpkgs?ref=pull/582801/head";
+    # nixpkgs-pr-proton-drive-cli.url = "file+https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/582801/head/pkgs/by-name/pr/proton-drive-cli/package.nix";
     # nixpkgs-pr-proton-drive-cli.flake = false;
-    nixpkgs-pr-proton-vpn.url = "github:NixOS/nixpkgs?ref=pull/589141/head";
+    nixpkgs-pr-proton-vpn.url = "file+https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/589141/head/nixos/modules/programs/proton-vpn.nix";
     nixpkgs-pr-proton-vpn.flake = false;
 
     home-manager.url = "github:nix-community/home-manager";
