@@ -29,7 +29,7 @@ in {
       jetbrains.pycharm
       #libreoffice
       plex-desktop
-      proton-drive-cli #(pkgs.callPackage "${inputs.nixpkgs-pr-proton-drive-cli}/pkgs/by-name/pr/proton-drive-cli/package.nix" {})
+      proton-drive-cli #(pkgs.callPackage inputs.nixpkgs-pr-proton-drive-cli.outPath {})
       spotify
       #wineWow64Packages.waylandFull
       winetricks
