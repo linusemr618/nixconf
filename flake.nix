@@ -2,6 +2,8 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    nixpkgs-pr-bun.url = "file+https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/592725/head/pkgs/by-name/bu/bun/package.nix";
+    nixpkgs-pr-bun.flake = false;
     nixpkgs-pr-claude-desktop.url = "file+https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/537215/head/pkgs/by-name/cl/claude-desktop/package.nix";
     nixpkgs-pr-claude-desktop.flake = false;
     # nixpkgs-pr-proton-drive-cli.url = "file+https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/582801/head/pkgs/by-name/pr/proton-drive-cli/package.nix";

@@ -24,7 +24,7 @@ in {
       nixos.desktopElement
       nixos.desktopExtrapkgs
       nixos.desktopNetworks
-      nixos.desktopOllama
+      #nixos.desktopOllama
       nixos.desktopProtonvpn
       nixos.desktopVirtualisation
     ];
@@ -34,7 +34,8 @@ in {
       binfmt.emulatedSystems = ["aarch64-linux"];
       initrd.availableKernelModules = ["xhci_pci" "nvme"];
       kernelModules = ["kvm-intel"];
-      kernelParams = ["resume_offset=11168313"]; # btrfs inspect-internal map-swapfile -r /.swap/swapfile
+      kernelParams = ["resume_offset=11168313" "softlockup_panic=1" "hardlockup_panic=1"]; #"i915.enable_psr=0" # btrfs inspect-internal map-swapfile -r /.swap/swapfile
+      kernel.sysctl."kernel.sysrq" = 1;
       resumeDevice = "/dev/mapper/crypted";
       zswap.enable = true;
       loader = {
