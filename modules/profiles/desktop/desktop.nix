@@ -1,12 +1,9 @@
-{config, ...}: let
-  inherit (config.flake.modules) homeManager;
-in {
+{...}: {
   flake.modules.nixos.desktop = {
     lib,
     pkgs,
     ...
   }: {
-    home-manager.sharedModules = [homeManager.desktop];
     boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
     environment.sessionVariables.NIXOS_OZONE_WL = 1;
     security.rtkit.enable = true;

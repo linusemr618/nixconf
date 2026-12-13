@@ -1,12 +1,5 @@
-{
-  config,
-  inputs,
-  ...
-}: let
-  inherit (config.flake.modules) homeManager;
-in {
+{inputs, ...}: {
   flake.modules.nixos.desktopExtrapkgs = {...}: {
-    home-manager.sharedModules = [homeManager.desktopExtrapkgs];
     #   programs.appimage = {
     #     enable = true;
     #     binfmt = true;

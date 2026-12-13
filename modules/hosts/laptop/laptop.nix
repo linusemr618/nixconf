@@ -3,32 +3,36 @@
   inputs,
   ...
 }: let
-  inherit (config.flake.modules) nixos homeManager;
+  inherit (config.flake.modules) nixos;
 in {
   flake.nixosConfigurations.laptop = inputs.nixpkgs.lib.nixosSystem {modules = [nixos.hostLaptop];};
   flake.modules.nixos.hostLaptop = {modulesPath, ...}: {
-    imports = [
-      (modulesPath + "/installer/scan/not-detected.nix")
-      inputs.nixos-hardware.nixosModules.common-pc-laptop
-      inputs.nixos-hardware.nixosModules.common-pc-ssd
-      inputs.nixos-hardware.nixosModules.common-cpu-intel
+    imports =
+      [
+        (modulesPath + "/installer/scan/not-detected.nix")
+        inputs.nixos-hardware.nixosModules.common-pc-laptop
+        inputs.nixos-hardware.nixosModules.common-pc-ssd
+        inputs.nixos-hardware.nixosModules.common-cpu-intel
+      ]
+      ++ (with nixos; [
+        userLinus
+        common
+        commonTailscale
 
-      nixos.userLinus
-      nixos.common
-      nixos.commonTailscale
+        desktop
+        desktopGnome
+        #desktopHyprland
+        desktopDev
+        desktopElement
+        desktopExtrapkgs
+        desktopNetworks
+        #desktopOllama
+        desktopProtonvpn
+        desktopVirtualisation
 
-      nixos.desktop
-      nixos.desktopGnome
-      #nixos.desktopHyprland
-      nixos.desktopDev
-      nixos.desktopElement
-      nixos.desktopExtrapkgs
-      nixos.desktopNetworks
-      #nixos.desktopOllama
-      nixos.desktopProtonvpn
-      nixos.desktopVirtualisation
-    ];
-    home-manager.sharedModules = [homeManager.hostLaptop];
+        serverNextcloud
+        serverNginx
+      ]);
     networking.hostName = "laptop";
     boot = {
       binfmt.emulatedSystems = ["aarch64-linux"];
@@ -42,7 +46,7 @@ in {
         efi.canTouchEfiVariables = true;
       };
     };
-    powerManagement.cpufreq.max = 3500000;
+    powerManagement.cpufreq.max = 3525000;
     nixpkgs.hostPlatform = "x86_64-linux";
     system.stateVersion = "26.05";
   };

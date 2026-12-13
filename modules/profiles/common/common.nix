@@ -1,9 +1,5 @@
-{config, ...}: let
-  inherit (config.flake.modules) homeManager;
-in {
+{...}: {
   flake.modules.nixos.common = {...}: {
-    home-manager.sharedModules = [homeManager.common];
-
     boot.tmp.cleanOnBoot = true;
     hardware.enableAllFirmware = true;
     services.fwupd.enable = true;

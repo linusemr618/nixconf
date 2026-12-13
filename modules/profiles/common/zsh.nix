@@ -10,6 +10,7 @@
       zsh = {
         enable = true;
         enableBashCompletion = true;
+        enableGlobalCompInit = false;
         syntaxHighlighting.enable = true;
         vteIntegration = true;
         autosuggestions.enable = true;

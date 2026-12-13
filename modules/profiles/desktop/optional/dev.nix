@@ -1,8 +1,5 @@
-{config, ...}: let
-  inherit (config.flake.modules) homeManager;
-in {
+{...}: {
   flake.modules.nixos.desktopDev = {pkgs, ...}: {
-    home-manager.sharedModules = [homeManager.desktopDev];
     environment.systemPackages = [pkgs.aircrack-ng];
     programs.devenv.enable = true;
   };

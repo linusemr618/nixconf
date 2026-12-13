@@ -13,13 +13,13 @@ in {
     ...
   }: {
     networking.hostName = "iso";
-    imports = [
-      (modulesPath + "/installer/cd-dvd/installation-cd-graphical-base.nix")
-
-      nixos.base
-      nixos.desktop
-      nixos.desktopGnome
-    ];
+    imports =
+      [(modulesPath + "/installer/cd-dvd/installation-cd-graphical-base.nix")]
+      ++ (with nixos; [
+        common
+        desktop
+        desktopGnome
+      ]);
     boot.supportedFilesystems.zfs = lib.mkForce false;
     isoImage.squashfsCompression = "zstd -Xcompression-level 6";
     home-manager.users.nixos = {};

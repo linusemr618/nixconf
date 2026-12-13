@@ -1,8 +1,5 @@
-{config, ...}: let
-  inherit (config.flake.modules) homeManager;
-in {
+{...}: {
   flake.modules.nixos.desktopGnome = {pkgs, ...}: {
-    home-manager.sharedModules = [homeManager.desktopGnome];
     services = {
       displayManager.gdm.enable = true;
       desktopManager.gnome.enable = true;

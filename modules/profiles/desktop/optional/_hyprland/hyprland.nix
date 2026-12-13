@@ -1,15 +1,11 @@
 # Hyprland (>= 0.57, Lua config) session, managed by UWSM and started from GDM
 # ("Hyprland (uwsm-managed)"). Coexists with the GNOME session.
-{config, ...}: let
-  inherit (config.flake.modules) homeManager;
-in {
+{...}: {
   flake.modules.nixos.desktopHyprland = {
     lib,
     pkgs,
     ...
   }: {
-    home-manager.sharedModules = [homeManager.desktopHyprland];
-
     programs.hyprland = {
       enable = true;
       # Session is a proper systemd unit tree (graphical-session.target, xdg autostart,
