@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.base = {pkgs, ...}: {
+  flake.modules.nixos.common = {pkgs, ...}: {
     programs.tmux = {
       enable = true;
       clock24 = true;

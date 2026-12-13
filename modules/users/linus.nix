@@ -5,8 +5,8 @@
 }: let
   inherit (config.flake.modules) homeManager;
 in {
-  flake.modules.nixos.linus = {config, ...}: {
-    home-manager.users.linus.imports = [homeManager.linus];
+  flake.modules.nixos.userLinus = {config, ...}: {
+    home-manager.users.linus.imports = [homeManager.userLinus];
     sops.secrets."password" = {
       neededForUsers = true;
       sopsFile = self + "/secrets/users/linus.yaml";
@@ -41,7 +41,7 @@ in {
     };
   };
 
-  flake.modules.homeManager.linus = {config, ...}: {
+  flake.modules.homeManager.userLinus = {config, ...}: {
     programs.git = {
       enable = true;
       settings.user = {

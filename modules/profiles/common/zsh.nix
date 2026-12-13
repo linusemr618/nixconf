@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.base = {pkgs, ...}: {
+  flake.modules.nixos.common = {pkgs, ...}: {
     users.defaultUserShell = pkgs.zsh;
     programs = {
       #atuin.enable = true;

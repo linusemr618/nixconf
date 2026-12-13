@@ -1,7 +1,7 @@
 {config, ...}: let
   inherit (config.flake.modules) homeManager;
 in {
-  flake.modules.nixos.desktopElement = {...}: {home-manager.sharedModules = [homeManager.desktopElement];};
+  flake.modules.nixos.desktopElement.home-manager.sharedModules = [homeManager.desktopElement];
   flake.modules.homeManager.desktopElement = {...}: {
     programs.element-desktop = {
       enable = true;

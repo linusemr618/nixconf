@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.base = {...}: {
+  flake.modules.nixos.common = {...}: {
     programs.neovim = {
       enable = true;
       # plugins = with pkgs.vimPlugins; [

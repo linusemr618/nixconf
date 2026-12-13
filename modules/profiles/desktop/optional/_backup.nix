@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.homeManager.hostLaptop = {
+  flake.modules.homeManager.desktopBackup = {
     config,
     pkgs,
     ...

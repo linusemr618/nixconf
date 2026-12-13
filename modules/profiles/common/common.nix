@@ -1,8 +1,8 @@
 {config, ...}: let
   inherit (config.flake.modules) homeManager;
 in {
-  flake.modules.nixos.base = {...}: {
-    home-manager.sharedModules = [homeManager.base];
+  flake.modules.nixos.common = {...}: {
+    home-manager.sharedModules = [homeManager.common];
 
     boot.tmp.cleanOnBoot = true;
     hardware.enableAllFirmware = true;

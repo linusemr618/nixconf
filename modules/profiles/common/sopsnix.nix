@@ -3,7 +3,7 @@
   self,
   ...
 }: {
-  flake.modules.nixos.base = {
+  flake.modules.nixos.common = {
     config,
     pkgs,
     ...
@@ -21,7 +21,7 @@
     };
   };
 
-  flake.modules.homeManager.base = {config, ...}: {
+  flake.modules.homeManager.common = {config, ...}: {
     imports = [inputs.sops-nix.homeManagerModules.sops];
     sops = {
       defaultSopsFile = self + "/secrets/users/${config.home.username}.yaml";

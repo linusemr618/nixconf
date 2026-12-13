@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.base = {config, ...}: {
+  flake.modules.nixos.common = {config, ...}: {
     imports = [inputs.nix-index-database.nixosModules.default];
 
     nixpkgs.config.allowUnfree = true;

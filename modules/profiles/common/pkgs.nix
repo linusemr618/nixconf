@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.base = {pkgs, ...}: {
+  flake.modules.nixos.common = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       disko
       file

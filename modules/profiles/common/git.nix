@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.base = {...}: {
+  flake.modules.nixos.common = {...}: {
     programs.git = {
       enable = true;
       lfs.enable = true;

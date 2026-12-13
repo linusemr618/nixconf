@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.baseTailscale = {...}: {
+  flake.modules.nixos.commonTailscale = {...}: {
     services.tailscale = {
       enable = true;
       disableUpstreamLogging = true;
