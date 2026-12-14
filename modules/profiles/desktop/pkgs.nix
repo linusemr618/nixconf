@@ -8,7 +8,6 @@
     home.packages = with pkgs; [
       dconf-editor
       sqlitebrowser
-      vlc
     ];
   };
 }

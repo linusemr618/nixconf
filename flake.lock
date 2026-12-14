@@ -131,18 +131,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-pr-bun": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-PhLBXPzH2chY/xj+7/Rqb5OwaaAkkJJrTxh7PXAiywM=",
-        "type": "file",
-        "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/592725/head/pkgs/by-name/bu/bun/package.nix"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://raw.githubusercontent.com/NixOS/nixpkgs/refs/pull/592725/head/pkgs/by-name/bu/bun/package.nix"
-      }
-    },
     "nixpkgs-pr-claude-desktop": {
       "flake": false,
       "locked": {
@@ -176,7 +164,6 @@
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-pr-bun": "nixpkgs-pr-bun",
         "nixpkgs-pr-claude-desktop": "nixpkgs-pr-claude-desktop",
         "nixpkgs-pr-proton-vpn": "nixpkgs-pr-proton-vpn",
         "sops-nix": "sops-nix",

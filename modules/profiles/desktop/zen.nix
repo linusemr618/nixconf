@@ -149,10 +149,6 @@
           "browser.translations.neverTranslateLanguages" = "de";
           "browser.urlbar.showSearchSuggestionsFirst" = false;
           "dom.security.https_only_mode" = true;
-          # Keep extension data/UUIDs if an add-on is ever removed and re-added
-          # (e.g. when switching how it is installed).
-          "extensions.webextensions.keepStorageOnUninstall" = true;
-          "extensions.webextensions.keepUuidOnUninstall" = true;
           "intl.accept_languages" = "en-us,en-gb,en,de-de,de";
           #"network.trr.mode" = 3;
           #"network.trr.uri" = "https://mozilla.cloudflare-dns.com/dns-query";
