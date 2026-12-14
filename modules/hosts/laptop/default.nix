@@ -21,8 +21,8 @@ in {
         desktop
         desktopGnome
         desktopWorkstation
-        serverBackend
-        serverGateway
+        #serverBackend
+        #serverGateway
       ]);
     networking.hostName = "laptop";
     boot = {

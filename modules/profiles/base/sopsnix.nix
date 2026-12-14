@@ -17,7 +17,7 @@
     sops = {
       defaultSopsFile = self + "/secrets/common.yaml";
       validateSopsFiles = builtins.pathExists (self + "/secrets/common.yaml") && builtins.pathExists (self + "/secrets/hosts/${config.networking.hostName}.yaml");
-      age.sshKeyPaths = ["/etc/ssh/ssh_host_ed25519_key"];
+      age.keyFile = "/var/lib/sops-nix/key.txt";
     };
   };
 
