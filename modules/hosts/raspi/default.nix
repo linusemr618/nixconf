@@ -6,17 +6,14 @@
   inherit (config.flake) nixosConfigurations;
   inherit (config.flake.modules) nixos;
 in {
-  flake.nixosConfigurations.raspi = inputs.nixpkgs.lib.nixosSystem {modules = [nixos.hostRaspi];};
-  flake.modules.nixos.hostRaspi = {
-    lib,
-    modulesPath,
-    ...
-  }: {
+  # Uses nixos-raspberrypi's pinned nixpkgs so the RPi kernel comes from its binary cache
+  flake.nixosConfigurations.raspi = inputs.nixos-raspberrypi.lib.nixosSystem {modules = [nixos.hostRaspi];};
+  flake.modules.nixos.hostRaspi = {lib, ...}: {
     imports =
-      [
-        (modulesPath + "/installer/sd-card/sd-image-aarch64.nix")
-        inputs.nixos-hardware.nixosModules.raspberry-pi-5
-      ]
+      (with inputs.nixos-raspberrypi.nixosModules; [
+        raspberry-pi-5.base
+        sd-image
+      ])
       ++ (with nixos; [
         userNixos
         base
@@ -24,7 +21,6 @@ in {
         serverGateway
       ]);
     boot.supportedFilesystems.zfs = lib.mkForce false;
-    hardware.raspberry-pi.firmware.uboot.enable = true;
     nixpkgs.hostPlatform = "aarch64-linux";
     system.stateVersion = "26.05";
   };
