@@ -33,7 +33,7 @@ in {
         efi.canTouchEfiVariables = true;
       };
     };
-    powerManagement.cpufreq.max = 3525000;
+    hardware.enableAllFirmware = true;
     nixpkgs.hostPlatform = "x86_64-linux";
     system.stateVersion = "26.05";
   };

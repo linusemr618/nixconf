@@ -37,6 +37,7 @@ in {
         efi.canTouchEfiVariables = true;
       };
     };
+    hardware.enableAllFirmware = true;
     #powerManagement.cpufreq.max = 3525000;
     #systemd.tmpfiles.rules = ["w /sys/devices/system/cpu/intel_pstate/max_perf_pct - - - - 75"];
     nixpkgs.hostPlatform = "x86_64-linux";

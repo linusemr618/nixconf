@@ -1,8 +1,12 @@
 {...}: {
   flake.modules.nixos.base = {...}: {
     boot.tmp.cleanOnBoot = true;
-    hardware.enableAllFirmware = true;
     services.fwupd.enable = true;
+
+    networking = {
+      nftables.enable = true;
+      #networkmanager.enable = true;
+    };
 
     time.timeZone = "Europe/Dublin";
     i18n = {
