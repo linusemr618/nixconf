@@ -56,3 +56,6 @@ nix build .#iso
 - [x] convert zsh to nixos module
 - [x] hyprland (lua config, uwsm) + noctalia v5
 - [ ] backup solution (restic or proton rclone)
+- [ ] build server infra
+- [ ] more useful iso images
+- [ ] server hardening
