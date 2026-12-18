@@ -30,6 +30,7 @@
       deckcraft
       ffmpeg-full
       gnome-boxes
+      pdfcraft
       plex-desktop
       spotify
       vlc
