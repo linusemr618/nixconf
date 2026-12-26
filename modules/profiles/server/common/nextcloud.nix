@@ -2,18 +2,34 @@
   inherit (config) meta;
 in {
   flake.modules.nixos.serverBackend = {
-    #config,
+    config,
     pkgs,
     ...
   }: {
     services.nextcloud = {
       enable = true;
-      hostName = "cloud.${meta.domain}";
-      package = pkgs.nextcloud35;
-      #https = true;
+      config.dbtype = "pgsql";
       configureRedis = true;
       database.createLocally = true;
-      config.dbtype = "pgsql";
+      hostName = "cloud.${meta.domain}";
+      #https = true;
+      package = pkgs.nextcloud35;
+      secretFile = config.sops.secrets."nextcloud/";
+      extraApps = {
+        inherit
+          (config.services.nextcloud.package.packages.apps)
+          calendar
+          contacts
+          notes
+          tasks
+          ;
+      };
+      settings = {
+        maintenance_window_start = 1;
+        default_phone_region = "DE";
+        log_type = "systemd";
+        serverid = 0;
+      };
     };
     # services.nginx.virtualHosts.${config.services.nextcloud.hostName} = {
     #   enableACME = true;

@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.base = {...}: {
+  flake.modules.nixos.base = {lib, ...}: {
     boot.tmp.cleanOnBoot = true;
     services.fwupd.enable = true;
 
@@ -8,7 +8,7 @@
       #networkmanager.enable = true;
     };
 
-    time.timeZone = "Europe/Dublin";
+    time.timeZone = lib.mkDefault "Europe/Berlin";
     i18n = {
       defaultLocale = "en_US.UTF-8";
       extraLocaleSettings = {

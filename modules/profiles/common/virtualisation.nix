@@ -1,9 +1,12 @@
 {...}: {
   flake.modules.nixos.desktopWorkstation = {...}: {
     virtualisation = {
-      docker.rootless = {
+      docker = {
         enable = true;
-        setSocketVariable = true;
+        # rootless = {
+        #   enable = true;
+        #   setSocketVariable = true;
+        # };
       };
       libvirtd = {
         enable = true;

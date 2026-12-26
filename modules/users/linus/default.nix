@@ -14,6 +14,7 @@
         "video"
         "audio"
         "dialout"
+        "docker"
         "libvirtd"
       ];
       #openssh.authorizedKeys.keys = flakeMeta.users.linus.sshKeys;
