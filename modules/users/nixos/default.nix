@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.modules.nixos.userNixos = {config, ...}: {
+  flake.modules.nixos.user-nixos = {config, ...}: {
     sops.secrets."password" = {
       neededForUsers = true;
       sopsFile = self + "/secrets/users/nixos.yaml";

@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.desktopWorkstation = {
+  flake.modules.nixos.host-workstation = {
     lib,
     pkgs,
     ...
