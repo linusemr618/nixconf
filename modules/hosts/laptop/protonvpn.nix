@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.host-workstation = {...}: {
+  flake.modules.nixos.host-laptop = {...}: {
     imports = [inputs.nixpkgs-pr-proton-vpn.outPath];
     programs.proton-vpn.gui.enable = true;
   };

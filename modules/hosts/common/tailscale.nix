@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.host-workstation = {...}: {
+  flake.modules.nixos.host-laptop = {...}: {
     services.tailscale = {
       enable = true;
       disableUpstreamLogging = true;

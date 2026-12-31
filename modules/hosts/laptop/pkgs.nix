@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.host-workstation = {pkgs, ...}: {
+  flake.modules.nixos.host-laptop = {pkgs, ...}: {
     #   programs.appimage = {
     #     enable = true;
     #     binfmt = true;
@@ -13,7 +13,7 @@
     environment.systemPackages = [pkgs.aircrack-ng];
     #programs.devenv.enable = true; # TODO uncomment when fixed
   };
-  flake.modules.homeManager.host-workstation = {pkgs, ...}: {
+  flake.modules.homeManager.host-laptop = {pkgs, ...}: {
     home.packages = with pkgs; [
       alejandra
       android-tools

@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.homeManager.host-workstation = {...}: {
+  flake.modules.homeManager.host-laptop = {...}: {
     programs.element-desktop = {
       enable = true;
       settings = {

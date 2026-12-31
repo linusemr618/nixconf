@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.host-workstation = {...}: {
+  flake.modules.nixos.host-laptop = {...}: {
     imports = [inputs.disko.nixosModules.disko];
     disko.devices = {
       disk = {

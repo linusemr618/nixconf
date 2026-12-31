@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.homeManager.host-workstation = {pkgs, ...}: {
+  flake.modules.homeManager.host-laptop = {pkgs, ...}: {
     home.packages = [
       (pkgs.proton-drive-cli.overrideAttrs (old: {
         passthru.nodeModules = old.passthru.nodeModules.overrideAttrs {

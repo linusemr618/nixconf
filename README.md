@@ -12,10 +12,10 @@ cd nixconf
 nix-shell
 ```
 
-### Build and switch to the configuration
+### Build and switch to a configuration
 
 ```bash
-sudo nixos-rebuild switch --flake .#workstation
+sudo nixos-rebuild switch --flake .#laptop
 ```
 
 ### Build an ISO file

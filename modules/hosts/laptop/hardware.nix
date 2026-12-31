@@ -5,7 +5,7 @@
 # - SSDT2 (DptfTabl): EC has no TSR5/CFSP fields -> SEN5 off, no fan speed read
 # - SSDT10 (xh_tudd4): drop HS06/HS07 links to nonexistent Type-C CR03/CR04
 {inputs, ...}: {
-  flake.modules.nixos.host-workstation = {
+  flake.modules.nixos.host-laptop = {
     modulesPath,
     pkgs,
     ...

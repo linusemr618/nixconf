@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.host-workstation = {...}: {
+  flake.modules.nixos.host-laptop = {...}: {
     services = {
       ollama = {
         #enable = true;
