@@ -1,5 +1,6 @@
 {...}: {
-  flake.modules.nixos.desktop = {
+  flake.modules.nixos.graphical = {
+    config,
     lib,
     pkgs,
     ...
@@ -13,6 +14,10 @@
         nssmdns4 = true;
         openFirewall = true;
       };
+      displayManager.autoLogin = {
+        enable = lib.mkDefault true;
+        user = config.primaryUser;
+      };
       pipewire = {
         enable = true;
         alsa.enable = true;
@@ -23,7 +28,7 @@
     };
   };
 
-  flake.modules.homeManager.desktop = {...}: {
+  flake.modules.homeManager.graphical = {...}: {
     xdg = {
       enable = true;
       autostart.enable = true;

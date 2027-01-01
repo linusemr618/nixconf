@@ -1,7 +1,7 @@
 {...}: {
   flake.modules.nixos.base = {lib, ...}: {
     boot.tmp.cleanOnBoot = true;
-    services.fwupd.enable = true;
+    hardware.enableRedistributableFirmware = lib.mkDefault true;
 
     networking = {
       nftables.enable = true;

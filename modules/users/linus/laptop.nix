@@ -1,22 +1,4 @@
 {...}: {
-  flake.modules.nixos.user-linus-laptop = {...}: {
-    networking.networkmanager.ensureProfiles.profiles = {
-      Kaffeekanne_WG.connection.permissions = "user:linus:;";
-      DE_348.connection.permissions = "user:linus:;";
-    };
-    services = {
-      displayManager.autoLogin = {
-        enable = true;
-        user = "linus";
-      };
-      tailscale.extraSetFlags = ["--operator=linus"];
-    };
-    users.users.linus.extraGroups = [
-      "docker"
-      "libvirtd"
-    ];
-  };
-
   flake.modules.homeManager.user-linus-laptop = {config, ...}: {
     home.file = {
       ".ssh/id_ed25519.pub".text = ''

@@ -11,6 +11,7 @@ in {
       user-nixos
       base
       server
+      physical
     ];
     networking.hostName = "homeserver";
   };

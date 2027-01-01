@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.host-laptop = {...}: {
+  flake.modules.nixos.workstation = {config, ...}: {
     virtualisation = {
       docker = {
         enable = true;
@@ -14,5 +14,10 @@
       };
       spiceUSBRedirection.enable = true;
     };
+    users.users.${config.primaryUser}.extraGroups = ["docker" "libvirtd"];
+  };
+
+  flake.modules.homeManager.workstation = {pkgs, ...}: {
+    home.packages = [pkgs.gnome-boxes];
   };
 }

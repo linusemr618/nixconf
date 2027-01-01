@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.desktop = {...}: {
+  flake.modules.nixos.graphical = {...}: {
     imports = [inputs.home-manager.nixosModules.home-manager];
     home-manager = {
       backupFileExtension = "hmbackup";
@@ -14,7 +14,7 @@
     '';
   };
 
-  flake.modules.homeManager.desktop = {osConfig, ...}: {
+  flake.modules.homeManager.graphical = {osConfig, ...}: {
     home.stateVersion = osConfig.system.stateVersion;
   };
 }

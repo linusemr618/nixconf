@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.nixos.host-laptop = {...}: {
+  flake.modules.nixos.workstation = {...}: {
     services.snapper = {
       cleanupInterval = "1d";
       persistentTimer = true;

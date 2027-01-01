@@ -97,7 +97,7 @@
                   type = "wireguard";
                   autoconnect = false;
                   interface-name = "Kaffeekanne_WG";
-                  #permissions = "user:${config.my.user.name}:;";
+                  permissions = "user:${config.primaryUser}:;";
                 };
                 wireguard = {
                   listen-port = 51820;
@@ -131,7 +131,7 @@
                   type = "wireguard";
                   autoconnect = false;
                   interface-name = "DE_348";
-                  #permissions = "user:${config.my.user.name}:;";
+                  permissions = "user:${config.primaryUser}:;";
                 };
                 wireguard = {
                   listen-port = 51820;

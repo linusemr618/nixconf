@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.homeManager.desktop = {pkgs, ...}: {
+  flake.modules.homeManager.graphical = {pkgs, ...}: {
     imports = [inputs.zen-browser.homeModules.beta];
     programs.zen-browser = {
       enable = true;

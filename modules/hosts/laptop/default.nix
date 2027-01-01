@@ -12,9 +12,12 @@ in {
       user-linus-laptop
 
       base
-      desktop
       gnome
+      graphical
+      physical
+      workstation
     ];
+    primaryUser = "linus";
     networking.hostName = "laptop";
     boot.binfmt.emulatedSystems = ["aarch64-linux"];
   };

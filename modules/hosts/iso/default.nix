@@ -15,14 +15,16 @@ in {
     imports = with nixos; [
       (modulesPath + "/installer/cd-dvd/installation-cd-graphical-base.nix")
       base
-      desktop
       gnome
+      graphical
     ];
+    primaryUser = "nixos";
+    home-manager.users.nixos = {};
     networking.hostName = "iso";
-    system.stateVersion = "26.05";
     boot.supportedFilesystems.zfs = lib.mkForce false;
     isoImage.squashfsCompression = "zstd -Xcompression-level 6";
     nixpkgs.hostPlatform = "x86_64-linux";
+    system.stateVersion = "26.11";
   };
 
   perSystem = {...}: {

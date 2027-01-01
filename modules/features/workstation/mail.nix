@@ -1,5 +1,5 @@
 {...}: {
-  flake.modules.homeManager.host-laptop = {pkgs, ...}: {
+  flake.modules.homeManager.workstation = {pkgs, ...}: {
     home.packages = [pkgs.geary];
     services.protonmail-bridge.enable = true;
 

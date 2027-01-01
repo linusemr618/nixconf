@@ -1,16 +1,17 @@
 {...}: {
-  flake.modules.nixos.desktop = {pkgs, ...}: {
+  flake.modules.nixos.graphical = {pkgs, ...}: {
     programs.nix-ld.libraries = with pkgs; [
       libsecret
       glib
     ];
   };
 
-  flake.modules.homeManager.desktop = {
+  flake.modules.homeManager.graphical = {
     lib,
     pkgs,
     ...
   }: {
+    home.packages = [pkgs.nixd];
     programs.zed-editor = {
       enable = true;
       extensions = ["nix"];
